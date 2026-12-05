@@ -39,7 +39,7 @@ GET /.well-known/ai-discovery.json
 
 ## Supported Formats
 
-- **Documents** - Office and publishing documents. The knowledge is the body: the text, the tables and the structure of the document itself. Useful when the question is about the content of a document rather than about a record inside a dataset. Formats: DOCX, DOC, DOT, WIZ, ODT, RTF, WPD, WP5, WP6, WP, DJVU, DJV, HC, STK, HWP, HWPX, UOF, UOT, SXW, IDML, ODM, DOCM, DOTX, DOTM, FODT, FOTT, OTT, ABW, ZABW, WPS, WPT, PAGES, JATS, TEI, DOCBOOK, DBK, DITA, DITAMAP, FB2, FB3, DAISY, DTBOOK, PDF, AI, XPS, OXPS, VSDX, PS, EPS, DVI, ENEX, FDX, MUSICXML, MXL, SKETCH, DRAWIO, XMIND, MMAP, ODG, EMF, WMF, ONE, ONETOC2
+- **Documents** - Office and publishing documents. The knowledge is the body: the text, the tables and the structure of the document itself. Useful when the question is about the content of a document rather than about a record inside a dataset. Formats: DOCX, DOC, DOT, WIZ, ODT, RTF, WPD, WP5, WP6, WP, DJVU, DJV, HC, STK, HWP, HWPX, UOF, UOT, SXW, IDML, ODM, DOCM, DOTX, DOTM, FODT, FOTT, OTT, ABW, ZABW, WPS, WPT, PAGES, JATS, TEI, DOCBOOK, DBK, DITA, DITAMAP, FB2, FB3, DAISY, DTBOOK, PDF, AI, XPS, OXPS, VSDX, PS, EPS, DVI, ENEX, FDX, MUSICXML, MXL, MID, SKETCH, DRAWIO, XMIND, MMAP, ODG, EMF, WMF, ONE, ONETOC2
 - **Notebooks** - Executable notebooks. The knowledge is the code AND the result it produced: a notebook shows how an answer was obtained, which a finished result does not. Formats: IPYNB, NB
 - **Spreadsheets** - Tabular data held in cells. The knowledge is the rows and the columns, and the statistics that follow from them. Useful for reading a table without opening a spreadsheet program. Formats: XLSX, XLS, XLC, XLM, XLT, XLSM, XLSB, XLA, XLTX, XLTM, XLAM, ODS, FODS, OTS, ET, ETT, PMD, GNUMERIC, Numbers, DTA, RDS, RDA, RData, NPY, NPZ, HYPER, SLK, SYLK, DIF, PRN, FWF, WK1, WKS, WK2, WK3, WK4, SXC, UOS
 - **Presentations** - Slide decks. The knowledge is the narrative: one idea per slide, plus the speaker notes that explain it. Formats: PPTX, PPT, PPA, POT, PPS, PWZ, POTX, POTM, PPSX, PPSM, PPTM, DPS, DPT, ODP, FODP, OTP, KEY, SXI, UOP
@@ -48,7 +48,7 @@ GET /.well-known/ai-discovery.json
 - **Images** - Pictures. The knowledge is what the picture shows, so it is carried to the model as an image rather than as text. Formats: JPEG, JPG, PNG, WebP, GIF, BMP, SVG, SVGZ
 - **Fonts** - Typefaces. The knowledge is the design record the font carries about itself: the family and its styles, the foundry and the designer, the license it is released under, the scripts it covers and the glyphs it draws. Formats: TTF, OTF, TTC, WOFF, WOFF2
 - **Bytecode** - Compiled programs. The knowledge is the declaration the compiler leaves behind rather than the instructions it emits: the class and its modifiers, its parent and interfaces, the fields and methods with the types they declare, and the language version it targets. Formats: CLASS, DEX
-- **Text** - Plain text and the many dialects that are text: source code, configuration, markup, records and logs. The knowledge IS the text, so it is delivered verbatim and fenced by its format. Formats: HTML, HTM, XML, SGML, CSV, TSV, IIF, ICSV, TXT, DEF, DIC, IN, LIST, NWS, IFB, MIME, TEXT, MD, MARKDOWN, QMD, MDX, RMD, ADOC, ASCIIDOC, ORG, TEXI, TEXINFO, TEX, RST, INFO, POD, MAN, ME, MS, NFO, TYP, JSON, JSON5, JSONL, NDJSON, CANVAS, YAML, YML, TOML, HCL, TF, TFVARS, INI, CONF, LOG, ENV, LOCK, DOCKERFILE, CONTAINERFILE, CFG, REG, BASE, JS, MJS, CJS, PY, PL, RB, GO, RS, C, H, CPP, CC, CXX, HH, CS, JAVA, PHP, JSX, TSX, VUE, SVELTE, ASM, S, CSS, SCSS, SASS, LESS, SH, BASH, KSH, PS1, BAT, GRAPHQL, GRAPHQLS, WSDL, RAML, PROTO, THRIFT, CAPNP, FBS, AVSC, DUMP, SQL, HAR, SRT, SBV, VTT, ASS, SSA, TTML, DFXP, VCF, ICS, MT940, OFX, QFX, QBO, QBX, RIS, BIB, BBL, ENW, NBIB, MEDLINE, QIF, DSL, STAR, POR, USDA, MBOX, MOL, SDF, SMI, MOL2, GLTF, WRL, DAE, X3D, IFC, INP, FOAM, MSH, VTK, HL7, EDIFACT, XBRL, PEM, CRT, CER, WAT, WAST, TFSTATE, GBR, PLIST, STRINGS, PBXPROJ, V, SV, SVH, VHD, VHDL, HEX, IHX, INO, WIRING, STEP, STP, IGES, IGS, MIF, DXF, KICAD, KICAD_SCH, KICAD_PCB, KICAD_SYM, KICAD_MOD, EAGLE, SCH, BRD, LBR, SCL, AWL, KML, GEOJSON, TOPOJSON, OSM, E00, MID
+- **Text** - Plain text and the many dialects that are text: source code, configuration, markup, records and logs. The knowledge IS the text, so it is delivered verbatim and fenced by its format. Formats: HTML, HTM, XML, SGML, CSV, TSV, IIF, ICSV, TXT, DEF, DIC, IN, LIST, NWS, IFB, MIME, TEXT, MD, MARKDOWN, QMD, MDX, RMD, ADOC, ASCIIDOC, ORG, TEXI, TEXINFO, TEX, RST, INFO, POD, MAN, ME, MS, NFO, TYP, JSON, JSON5, JSONL, NDJSON, CANVAS, YAML, YML, TOML, HCL, TF, TFVARS, INI, CONF, LOG, ENV, LOCK, DOCKERFILE, CONTAINERFILE, CFG, REG, BASE, JS, MJS, CJS, PY, PL, RB, GO, RS, C, H, CPP, CC, CXX, HH, CS, JAVA, PHP, JSX, TSX, VUE, SVELTE, ASM, S, R, DO, SAS, M, JL, STAN, CSS, SCSS, SASS, LESS, SH, BASH, KSH, PS1, BAT, GRAPHQL, GRAPHQLS, WSDL, RAML, PROTO, THRIFT, CAPNP, FBS, AVSC, DUMP, SQL, HAR, SRT, SBV, VTT, ASS, SSA, TTML, DFXP, VCF, ICS, MT940, OFX, QFX, QBO, QBX, RIS, BIB, BBL, ENW, NBIB, MEDLINE, QIF, DSL, STAR, POR, USDA, MBOX, MOL, SDF, SMI, MOL2, GLTF, WRL, DAE, X3D, IFC, INP, FOAM, MSH, VTK, HL7, EDIFACT, XBRL, PEM, CRT, CER, WAT, WAST, TFSTATE, GBR, PLIST, STRINGS, PBXPROJ, V, SV, SVH, VHD, VHDL, HEX, IHX, INO, WIRING, STEP, STP, IGES, IGS, MIF, DXF, KICAD, KICAD_SCH, KICAD_PCB, KICAD_SYM, KICAD_MOD, EAGLE, SCH, BRD, LBR, SCL, AWL, KML, GEOJSON, TOPOJSON, OSM, E00, MID
 - **E-books** - Books in the formats readers use. The knowledge is the chapters: the body text of a long publication, navigated by its own structure. Formats: EPUB, MOBI, AZW, AZW3, CHM, PRC, AKN
 - **Archives** - Containers that hold other files. The knowledge is the CONTENTS: the file list, and the readable text inside each member. Formats: ZIP, TAR, TGZ, 7Z, GZ, XZ, LZMA, BZ2, TBZ2, TBZ, ZST, TZST, LZ4, Z, LZH, LHA, ARJ, RAR, CBZ, CBR, WARC, WEBARCHIVE, APK, IPA, JAR, WHL, VSIX, XPI, NUPKG, KMZ, SB3, AAB, CRX, AR, DEB, IPK, UDEB, CAB, PKG, XAR, ISO, IMG, VHD, VHDX, VMDK, QCOW, QCOW2, DMG
 - **Network captures** - Captured network traffic. The knowledge is the conversation: which hosts talked, in which order, and with which payloads. Formats: PCAP, PCAPNG
@@ -87,12 +87,12 @@ Every protocol (REST, MCP, ACP, A2A, OpenAI) converges on the **same conversion 
 - `part` (string, optional) - values: `1`..`parts.count`, `N-M`, or a comma-separated list. Serves the parts of a document instead of the whole answer, so a one-page request of a 500-page document sends one page to the model and returns one page. The unit is the document's natural boundary - page (PDF), slide (presentations), sheet (spreadsheets), chapter (EPUB and archives, an expanded `.tar.zst` included) - or one A4 sheet of text for formats without one; the units table says which format owns which. Every response self-describes the range in `parts` (JSON body) and `X-MDAPI-Parts` / `X-MDAPI-Part-Unit` (headers), so the count never has to be guessed. `part` also decides how a resource larger than the input gate is read - see the addressability table.
 - `find` (string, optional) - values: literal substrings, whitespace-separated (no wildcards, no regular expressions). Searches the converted document and answers with the ADDRESSES of the matches - the part number and the character offset inside that part - never the text itself, so a search costs one request instead of reading the document. Case is ignored, the match is literal, and matches do not overlap. Whitespace separates terms (`find=pay court`, percent-encoded in a URL as `find=pay%20court` or `find=pay+court`), and every term must occur in the same part, in any order, so the answer says where they meet; one term answers with every occurrence, as it always has. The needle is bounded: a string longer than 256 characters, or carrying more than 8 distinct terms, is refused by name rather than answered with no matches. Composes with `part`: without it the whole document is searched, with it only the parts named (and each hit still carries its own part number). A needle that does not occur is an honest empty answer (`matches: 0`) - with several terms `terms[]` says which one is nowhere - and `truncated: true` marks an answer that is not the whole set of matches: the hit ceiling was reached, or the document itself was cut while it was built. Read what you found with `part=N`. Where the source carries layout, a hit also carries `boxes`: the page and the text-space box of the line it lies in (`page`, `x`, `y`, `w`, `h`, origin at the bottom-left of the page), read from the reader's own glyph positions rather than computed - a source with no layout, or an answer served from a stored conversion, keeps the field absent. A `find` is a conversion - it converts what it searches - so it costs and consumes exactly what the same request without `find` would.
 - `select` (string, optional) - values: a selector whose grammar follows the input: on HTML and XML an element (a tag, `.class`, `#id`, those combined on one element - `article.content`, `.content.main` - a descendant chain separated by spaces, or a list separated by commas), on JSON a key path (`items`, `data.items`, `items[0]`, `items[*].title`), on a SafeTensors weight file a tensor name (`model.embed_tokens.weight`, a `*` pattern, or an unqualified tail when exactly one tensor carries it). Converts the part of the document the selector names, so a page's navigation, banners and footer never reach the answer. The grammar follows the container, because a subtree is named by what it holds: an HTML or XML document holds elements, a JSON document holds keys. On HTML and XML the selector is deliberately a subset of CSS selectors rather than a CSS engine - a tag (`article`), a class (`.content`), an id (`#main`), those combined on one element (`article.content`), a descendant chain (`main article`) and a list separated by commas - matched by local name, so `item` names `atom:item` in a namespaced document; anything outside that grammar is refused with its own name instead of being ignored. On JSON the same parameter is a key path - a key (`items`), a chain of keys (`data.items`), an index (`items[0]`) or `[*]` for every member of an array or object (`items[*].title`) - and the selected subtree is returned as JSON; the dotted spelling (`items.0`, `items.*`) reads the same way and shares the same cache entry. A selector valid in both readings is kept in both and resolved by the input format at conversion time. What to keep is the caller's choice, so the service never scores or guesses the main content, and a selector that does not help is refused by name rather than answered with an empty body: the `400` says which it is - the selector names nothing in this document, or it names an element that carries no text - and always repeats the selector. A selector of one grammar on a document of the other is refused by name too, with the format and the applicable grammar stated. Other formats are refused with the format named rather than converted whole. The document's title and description still head the answer when it has them. `part` and `find` then describe the selection, not the document: the part numbering and the search run over the subtree the selector named. The selection is part of the cache key, because a selected document and the whole document are two different answers. It travels as `?select=` on REST GET and as the body field `select` on REST POST and OpenAI, and through the same argument slot on MCP, ACP and A2A. A SafeTensors weight file holds a table of tensors, so there `select` takes a tensor name: the exact name (`model.embed_tokens.weight`), a `*` pattern, or an unqualified tail (`weight`) when exactly one tensor carries it - a name that matches more than one tensor is refused with the candidates instead of resolved by picking one. The answer is that tensor's values as a table, in the dtype the file stores them, bounded to 256 rows by 64 columns; the window is stated in the answer together with the size of what it leaves out, so a large tensor is a named cut and never a silent truncation. A tensor whose header and data disagree, or whose dtype this reader does not decode, is refused by name rather than printed as numbers it does not hold.
-- `capacity` (string, optional) - values: `low`, `medium`, `high`, `max`. Working window of the paid LLM stage, symmetric in input and output tokens: `low` (the smallest window, the one the minimum price buys, and the default), `medium`, `high`, or `max` - the whole selected input. Each step is charged the price of its own window and bounds both sides of one model call - what is sent to the model and how long its answer may be. The document markdown a caller receives is never cut.
+- `capacity` (string, optional) - values: `low`, `medium`, `high`, `max`. Working window of the paid LLM stage, symmetric in input and output tokens: `low` (the smallest window, the one the minimum price buys, and the default), `medium`, `high`, or `max` - the whole selected input. It bounds both sides of one model call - what is sent to the model and how long its answer may be. The document markdown a caller receives is never cut.
 - `ttl` (integer, optional) - values: seconds, honored as named on the paid tier (`0` disables; above a year - 31536000 - clamps to it); on the free testing tier a named lifetime clamps to one day - 86400. How long the converted markdown may be reused. Reuse is the caller's to ask for: without `ttl` a paid request keeps nothing, the free testing tier keeps a one-day entry and never holds anything longer than that, and `ttl=0` stores nothing. A named `ttl` is also the consent to store what `attachments` delivers - the images then travel as temporary `GET /att/{id}` links with this lifetime instead of inline data URIs, under the same ceiling.
 - `attachments` (string, optional) - values: `all` or a selection of image ids (`1,4-5`). Delivers the resource's embedded images where the format carries them (office documents, PDF, EPUB, HTML/RTF, legacy DOC/XLS/PPT), inline as data URIs by default and as `GET /att/{id}` links when `ttl` is set. `all` is the explicit word for every image the answer's markdown names; a selection is a list or range of image ids, ordered by the document (`16,1` = `1,16`), and an id outside the answer is an honest error that names the real count. Each entry carries the image's name, type and size, plus its pixel size, source position and the part it stands in when those are known - enough to decide which image is worth fetching or looking at. The index describes the answer, never the document: only the images whose placeholder stands in the markdown being returned are listed, and only those are resolved - so `part=35` over a 500-page report lists and encodes the pictures of page 35 and leaves the other 199 alone. Without `part` the answer is the whole document and the index is the whole inventory. `find` and `result=meta` answer with the index and no bytes at all: they name which part each image sits in, and `part=N&attachments=all` then brings the bytes of the one worth having.
 - `ocr` (string, optional) - values: `all` or a selection of image ids (`1,4-5`). The paid vision pass over the pictures the answer carries: each selected image is read as its own conversion and the recognized text is printed in the markdown under its `img-N` placeholder. A document whose pages are pictures and carry no text layer - a scanned PDF - is read the same way, one pass per page, and the text is printed as `### Page N`. The pass is bounded by the answer, not by the document: with `part` only that part's pictures are read, with `select` only those inside the selection, so a slice costs a slice. The selection is independent of `attachments` (one can take image bytes without reading them, or read them without taking the bytes), and ids follow the same grammar and document order. `result=meta` and `find` describe or search and carry no image text, so `ocr` is refused with them. The free tier answers `402` with the payment terms rather than spending a paid call.
-- `token` (string, optional) - values: an access token (a secret). The paid tier's credential, issued by the x402 payment flow. It carries a prepaid balance: activating one buys volume, and it does not widen the hourly budget. It travels in the protocol's own slot - the Authorization header, tool arguments, per-call params or message data parts. A `token` query parameter is read as well, for a client that cannot set a header, but a URL is recorded by browsers, proxies and logs, so the header is the form to use.
-- `memo` (string, optional) - values: the memo from the `402` answer. Activates a token against its payment on first use. It is needed once, together with the token; afterwards the token alone is enough and the memo is not read. A memo payment issued for a token the caller already holds adds to its balance instead of minting a second token: the whole amount received is credited, and a fresh year starts from the moment the payment lands. A token that has lapsed keeps its balance and is revived by the same payment.
+- `chain` (string, optional) - values: a rail key, a CAIP-2 network id, or `evm` for the EVM family. Names the payment rail a `402` should issue an address for, so a caller that needs a rail other than the default asks for it instead of receiving every rail. Without it the answer carries one EVM address, accepted by every EVM network the service advertises. Several rails travel as one comma-separated value; an EVM selection is one address however many EVM rails it names. A rail the deployment cannot take money on is left out of the answer, and the payment answer is where the rail keys and network ids are read.
+- `token` (string, optional) - values: an access token (a secret). The paid tier's credential, issued by the x402 payment flow. It carries a prepaid balance: it buys volume, and it does not widen the hourly budget. It travels in the protocol's own slot - the Authorization header, tool arguments, per-call params or message data parts. A `token` query parameter is read as well, for a client that cannot set a header, but a URL is recorded by browsers, proxies and logs, so the header is the form to use.
 - `password` (string, optional) - values: the password that opens the payload (a secret). Opens a locked payload: the password of an encrypted archive, document or container. It is a credential, so it never travels in the query string - send it in the request body field `password` or in the `X-MDAPI-Content-Password` header, and a `?password=...` is refused with `400` before the URL is fetched. A request that carries a password is never cached: it neither reads a stored conversion nor stores one, so a document that was unlocked with a secret is never handed to a caller who did not name the same secret. Two codes say which way it went: `password_required` (the payload is locked and no password came) and `wrong_password` (a password came and did not open it).
 
 No parameter is unconditionally required: every one is optional and independent of the rest, so a request is assembled from the capabilities it needs. What a request must carry is a document to work on - in `input`, or named inside the `prompt` (a URL or a resource address written in it), which is read as the input when `input` is absent. A request that names no document at all is refused with `400` (`invalid_request`) and says what is missing, because a command over nothing has nothing to answer. A JSON body accepts exactly these names: a field outside the list is refused with the same `400` and the answer names the rejected field and the accepted ones, so a misspelled name cannot pass as a request that simply did not ask for that product.
@@ -194,14 +194,14 @@ A warning is never an error: the conversion is served, and the warning names the
 
 ## Limits
 
-| Limit               | Value                                                                                                    |
-| ------------------- | -------------------------------------------------------------------------------------------------------- |
-| **Max file size**   | 50 MB                                                                                                    |
-| **Max URL content** | 50 MB                                                                                                    |
-| **Rate limit**      | 10,000 requests per hour                                                                                 |
-| **Free tier**       | 10 conversions a day to one caller, within a quota allocated for the whole service (no token required)   |
-| **Paid tier**       | min $0.01 per conversion (USDC via x402); a wider `capacity` step is charged the price of its own window |
-| **Token validity**  | 1 year                                                                                                   |
+| Limit               | Value                                                                                                  |
+| ------------------- | ------------------------------------------------------------------------------------------------------ |
+| **Max file size**   | 50 MB                                                                                                  |
+| **Max URL content** | 50 MB                                                                                                  |
+| **Rate limit**      | 10,000 requests per hour                                                                               |
+| **Free tier**       | 10 conversions a day to one caller, within a quota allocated for the whole service (no token required) |
+| **Paid tier**       | min $0.01 per conversion (USDC via x402); a wider `capacity` window costs more                         |
+| **Token validity**  | 1 year                                                                                                 |
 
 ### Free tier and paid tier
 
@@ -218,28 +218,30 @@ The full guide: https://mdapi.io/docs/tiers
 | Bearer (recommended) | `-H "Authorization: Bearer TOKEN"`   |
 | Header               | `-H "X-MDAPI-Token-Required: TOKEN"` |
 
-## Token Activation
+## Payment and token flow
 
-Before you can use a paid token, you must receive a 402 response first:
+A paid token comes from a 402 answer:
 
-| Step | Description                                                                                                                                                                                                            |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1    | Request without token → Receive 402 with NEW token+memo                                                                                                                                                                |
-| 2    | Send USDC on Solana, Base, Arbitrum One, Ethereum, Polygon PoS, OP Mainnet, Avalanche C-Chain, zkSync Era, Linea, Celo, Sei, Sonic, Unichain, World Chain, Ink, Monad, HyperEVM or Scroll to wallet with memo from 402 |
-| 3    | Retry with EXACT token+memo from 402 → Activation                                                                                                                                                                      |
-| 4    | After: use token only (no memo needed)                                                                                                                                                                                 |
+| Step | Description                                                                                                                                                                           |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Request without token → Receive 402 with a new token and an account address                                                                                                           |
+| 2    | Send the asset to the address the 402 names - an ordinary transfer of the amount shown; without `chain` that is one EVM address, accepted by every EVM network the service advertises |
+| 3    | Repeat the request with the token → the payment is seen and the request runs                                                                                                          |
+| 4    | After that, use the token alone                                                                                                                                                       |
 
-Important: The token+memo issued in the 402 response MUST be used exactly. Using old token or different memo will be rejected.
+A rail may take more than one stablecoin (USDC, USDT or DAI, where each is issued on that network), and the payment names the asset it received.
 
-A payment is matched to an invoice by the reference the `402` answer carries (the memo), so a payment that carries no reference activates nothing. A manual payment attaches it the way the network allows: Solana - an SPL memo instruction; Base, Arbitrum One, Ethereum, Polygon PoS, OP Mainnet, Avalanche C-Chain, zkSync Era, Linea, Celo, Sei, Sonic, Unichain, World Chain, Ink, Monad, HyperEVM, BNB Smart Chain, Gnosis Chain, Scroll, Mantle - the same text as raw UTF-8 bytes after the 68 bytes of transfer(address,uint256) calldata - a plain wallet send carries no data, so the transfer has to be built with the memo attached. An automatic x402 payment (v1 or v2) reads the same reference from the answer instead of the prose: every `accepts[]` entry states it in `extra.memo` and names its carrier in `extra.memoMethod`, plus `extra.memoOffsetBytes` on a rail where the reference is not a transaction field but bytes appended after the transfer calldata. The reference is one string for every rail, so a client that pays on one rail never has to ask which rail the invoice belongs to.
+Important: The token issued in the 402 response MUST be used exactly. Using an old or replaced token will be rejected.
+
+A payment is matched to an invoice by the address the `402` answer names: send that address the amount it states, and nothing else has to travel with the transfer. An automatic x402 payment (v1 or v2) reads the same `payTo` from the answer instead of the prose, so a client that pays on one rail never has to ask which rail the invoice belongs to. A payment sent anywhere else is not credited.
 
 ### Refilling a token
 
-A memo payment issued for a token the caller already holds adds to its balance instead of minting a second token: the whole amount received is credited, and a fresh year starts from the moment the payment lands. A token that has lapsed keeps its balance and is revived by the same payment.
+A payment issued for a token the caller already holds adds to its balance instead of minting a second token: the whole amount received is credited, and a fresh year starts from the moment the payment lands. A token that has lapsed keeps its balance and is revived by the same payment.
 
 ### Token operations (rotate / revoke)
 
-A token id can be replaced or withdrawn at `POST /token` with `Authorization: Bearer <token>` and a body `{"action":"rotate"}` (a second token id on the same balance; the old one keeps working) or `{"action":"revoke"}` (the id is deleted; the balance stays while another id on it lives). The operations are valid only from the original wallet that created the token - knowing the token proves nothing. Ownership is proven in two steps: the first call answers `402` with a one-time `challenge`, the `wallet` that created the token and the one `network` it was paid on; the second call repeats the `action` and carries `challenge` and `tx` - a transaction on that wallet's chain, sent from that wallet, whose memo (Solana) or calldata (EVM) contains the challenge. The amount of the transaction is arbitrary and a transfer is not even required - the on-chain record is the proof, and whatever the transaction moved to the treasury is credited to the balance in full, so the operation itself costs nothing beyond the network fee. If every token id of an account is lost, access is restored by the wallet-creator: the same two steps without a bearer (`{"network":...,"wallet":...}`) reissue a fresh token for every live account that wallet created. Revoking the last live id of an account that still holds a balance is refused (`409`) - the money would be left with no credential to spend it.
+A token id can be replaced or withdrawn at `POST /token` with `Authorization: Bearer <token>` and a body `{"action":"rotate"}` (a second token id on the same balance; the old one keeps working) or `{"action":"revoke"}` (the id is deleted; the balance stays while another id on it lives). The operations are valid only from the original wallet that created the token - knowing the token proves nothing. Ownership is proven in two steps: the first call answers `402` with a one-time `challenge`, the `wallet` that created the token and the one `network` it was paid on; the second call repeats the `action` and carries `challenge` and `tx` - a transaction on that wallet's chain, sent from that wallet, that settles the challenge. Whatever the transaction moved to the address it was sent to is credited to the balance in full, so the operation itself costs nothing beyond the network fee. If every token id of an account is lost, access is restored by the wallet-creator: the same two steps without a bearer (`{"network":...,"wallet":...}`) reissue a fresh token for every live account that wallet created. Revoking the last live id of an account that still holds a balance is refused (`409`) - the money would be left with no credential to spend it.
 
 ## API Usage
 
@@ -311,7 +313,7 @@ The full guide: https://mdapi.io/docs/streaming
 - **410 Gone** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"result_input_gone"}` when the document a wide window's parts are cut from is no longer held - convert the input again with a `ttl` to open a fresh job - or `"code":"result_part_served"` when that part was already served once by this job.
 - **413 Payload Too Large** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"too_large"}` - or `"code":"context_overflow"` when the document itself is within the input gate but does not fit the model's working window.
 - **415 Unsupported Media Type** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"unsupported_format"}` - or `"code":"encrypted_archive"` for a password-protected archive, or `"code":"incomplete_archive"` for an archive that is not whole in the file we received (one volume of a multi-volume set, whose other volumes are required).
-- **429 Rate Limited** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"rate_limited"}` - or `"code":"resource_limit"` when the same resource was asked for more often than its own hourly bucket allows.
+- **429 Rate Limited** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"rate_limited"}` - or `"code":"resource_limit"` when the same resource was asked for more often than its own hourly bucket allows, or `"code":"invoice_limit"` when one caller asks for more new payment requests than its own hourly bucket allows (a retry that carries the token it was handed reuses that invoice instead of asking for a new one).
 - **500 Server Error** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"server_error"}`.
 - **502 Source Unavailable** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"source_unavailable"}` plus a `source` object naming the status the source itself answered with; nothing was charged.
 - **503 Unavailable** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"ai_unavailable"}` when the AI provider failed after every channel, or `"code":"insufficient_funds"` when the amount received does not cover the model work the request needs. Neither is charged, and in both cases the document itself still converts without a prompt (`result=markdown`).
@@ -347,12 +349,12 @@ The X-MDAPI-Token-Status header (and token_status field in responses) indicates 
 | invalid            | Token not found or not provided                                                                                   |
 | expired            | Token validity period has ended                                                                                   |
 | exhausted          | Token balance has been fully used                                                                                 |
-| expired_pending    | Activation memo has expired                                                                                       |
-| activated          | Token was just activated with this request                                                                        |
+| expired_pending    | Payment window has expired                                                                                        |
+| activated          | Token was just funded by this request                                                                             |
 | verification_error | Payment verification failed                                                                                       |
 | invalid_payment    | Payment transaction is invalid                                                                                    |
 | error              | Internal error during token processing                                                                            |
-| pending            | Payment required (token not yet activated)                                                                        |
+| pending            | Payment required (no payment seen yet)                                                                            |
 
 ### Endpoints
 
@@ -410,8 +412,8 @@ curl "https://mdapi.io/?input=Hello World&prompt=Summarize"
 # URL that carries its own query string (percent-encode the whole input)
 curl --get --data-urlencode "input=https://example.com?sql=SELECT%201&resource_id=abc" "https://mdapi.io/"
 
-# Token activation via GET (activate and use)
-curl -H "Authorization: Bearer YOUR_TOKEN" -H "X-MDAPI-Memo-Required: YOUR_MEMO" "https://mdapi.io/?input=https://example.com"
+# Paid request via GET (the token is used as issued)
+curl -H "Authorization: Bearer YOUR_TOKEN" "https://mdapi.io/?input=https://example.com"
 
 # Paid request with token via GET (using token)
 curl -H "Authorization: Bearer YOUR_TOKEN" "https://mdapi.io/?input=https://example.com"
@@ -424,9 +426,6 @@ curl -X POST -H "Content-Type: application/json" -d '{"input":"Hello World","pro
 
 # File upload via POST (data URI)
 curl -X POST -H "Content-Type: application/json" -d '{"input":"data:text/plain;base64,SGVsbG8gV29ybGQ="}' "https://mdapi.io/"
-
-# Token activation via POST
-curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_TOKEN" -H "X-MDAPI-Memo-Required: YOUR_MEMO" -d '{"input":"https://example.com"}' "https://mdapi.io/"
 
 # Paid request with token via POST
 curl -X POST -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_TOKEN" -d '{"input":"https://example.com"}' "https://mdapi.io/"
@@ -494,7 +493,7 @@ openclaw config set llm.apiKey YOUR_TOKEN
 
 MCP does not use HTTP-level Authorization headers. The token is always passed inside the tool `arguments` object.
 
-**Activation** - include `token` + `memo` in the first request:
+**Paid request** - include `token` in `arguments`:
 
 ```json
 {
@@ -505,25 +504,7 @@ MCP does not use HTTP-level Authorization headers. The token is always passed in
     "name": "convert",
     "arguments": {
       "input": "https://example.com",
-      "token": "YOUR_TOKEN",
-      "memo": "YOUR_PAYMENT_MEMO"
-    }
-  }
-}
-```
-
-**After activation** - use `token` only (no memo needed):
-
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 2,
-  "method": "tools/call",
-  "params": {
-    "name": "convert",
-    "arguments": {
-      "input": "https://example.com",
-      "token": "YOUR_ACTIVATED_TOKEN"
+      "token": "YOUR_TOKEN"
     }
   }
 }
@@ -540,7 +521,7 @@ The full guide: https://mdapi.io/docs/examples/mcp
 Or use environment variable:
 
 ```bash
-export MDAPI_TOKEN=YOUR_ACTIVATED_TOKEN
+export MDAPI_TOKEN=YOUR_TOKEN
 ```
 
 ## Code Examples
@@ -646,7 +627,7 @@ Messages use the A2A `Part` format (field-name discriminators per spec v1.0.0):
 **Part → Core Parameter Mapping:**
 - `text` Part → `input` param (direct content) or JSON-encoded params (`{ "input": "...", "prompt": "..." }`)
 - `raw` Part → `input` param as a data URI (`data:<mediaType>;base64,<raw>`), decoded by the core
-- `data` Part → merged as params (`input`, `prompt`, `result`, `schema`, `json`, `stream`, `part`, `find`, `select`, `capacity`, `ttl`, `attachments`, `ocr`, `token`, `memo`, `password`)
+- `data` Part → merged as params (`input`, `prompt`, `result`, `schema`, `json`, `stream`, `part`, `find`, `select`, `capacity`, `ttl`, `attachments`, `ocr`, `chain`, `token`, `password`)
 - `url` Part → `input` param (fetched and converted)
 
 ### Message Object
@@ -923,7 +904,7 @@ curl -X POST https://mdapi.io/acp \
 }
 ```
 
-**Token activation (first request only):** every protocol passes the token per-call. Include it on any method's `params` as a `token` (+ `memo` on first use) - ACP does not use a session-level authenticate exchange. The core's other parameters (`prompt`, `result`, `schema`, `json`, `stream`, `part`, `find`, `select`, `capacity`, `ttl`, `attachments`, `ocr`, `password`) ride in the same `params` object.
+**Paid access:** every protocol passes the token per-call. Include it on any method's `params` as a `token` - ACP does not use a session-level authenticate exchange. The core's other parameters (`prompt`, `result`, `schema`, `json`, `stream`, `part`, `find`, `select`, `capacity`, `ttl`, `attachments`, `ocr`, `chain`, `password`) ride in the same `params` object.
 
 ### ACP Response Format
 
@@ -946,7 +927,7 @@ data: [DONE]
 mdapi.io is a minimal, self-documenting service-transport primitive: REST, MCP, ACP, A2A, and OpenAI-compatible endpoints all call the same transformation core, so agents can combine protocols and pass already-processed knowledge between each other.
 
 - **Agent swarms** - each request is handled by a stateless execution environment created for it, so capacity is drawn from the platform as the work arrives rather than reserved ahead of time. An orchestrator fans work out across a swarm of agents, and the swarm converts distinct resources in parallel. No throughput figure is published, because one would be a promise rather than a measurement: the number to plan against is your own budget of 10000 requests/hour counted per caller, not a benchmarked ceiling. Different users may freely access the same resource.
-- **Shared vs individual payment** - an orchestrator can pay once for a shared token (batching on-chain activity), or each agent can activate its own token for the exact volume it received.
+- **Shared vs individual payment** - an orchestrator can pay once for a shared token (batching on-chain activity), or each agent can hold its own token for the exact volume it received.
 - **Human-in-the-loop** - if an agent has no wallet or insufficient funds, it returns payment details + a QR code; the human pays from a mobile device and the agent resumes.
 - **Role switching** - an agent's role can change mid-task; one agent fetches/normalizes, another summarizes/extracts, relaying compact results via the text or prompt parameters.
 - **Cross-protocol interoperability** - knowledge extracted on one protocol is reusable on another.
