@@ -72,8 +72,8 @@ An orchestrator can fan work out across a swarm of agents, and the swarm convert
 
 ### Shared vs individual payment
 
-- **Shared token** - the orchestrator pays once, activates a token with a prepaid balance, and hands it to the whole swarm; each conversion decrements the balance. This batches on-chain activity and reduces blockchain load.
-- **Individual tokens** - each agent pays for its own work, activating exactly the volume it expects to use.
+- **Shared token** - the orchestrator pays once, holds a token with a prepaid balance, and hands it to the whole swarm; each conversion decrements the balance. This batches on-chain activity and reduces blockchain load.
+- **Individual tokens** - each agent pays for its own work, for exactly the volume it expects to use.
 - If a wallet is missing or underfunded, the agent drops into **human-in-the-loop** mode: it returns payment details and a QR code, the human pays from a mobile device, and the agent resumes automatically on confirmation.
 
 ### Role switching and multi-agent / human collaboration
