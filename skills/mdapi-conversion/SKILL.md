@@ -484,6 +484,92 @@ A rail may take more than one stablecoin (USDC, USDT or DAI, where each is issue
 
 Without `chain` the payment answer names one EVM address, accepted by every EVM network the service advertises. `chain` names what to issue instead: a registry key or a CAIP-2 network id, as the payment answer states them, or `evm` for the family.
 
+## `chain` values
+
+Values accepted by `chain` (registry keys, CAIP-2 network ids, and `evm`):
+
+- `solana`
+- `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`
+- `tron`
+- `tron:mainnet`
+- `stellar`
+- `stellar:pubnet`
+- `sui`
+- `sui:mainnet`
+- `aptos`
+- `aptos:1`
+- `near`
+- `near:mainnet`
+- `algorand`
+- `algorand:mainnet`
+- `xrpl`
+- `xrpl:mainnet`
+- `ton`
+- `ton:mainnet`
+- `base`
+- `eip155:8453`
+- `arbitrum`
+- `eip155:42161`
+- `ethereum`
+- `eip155:1`
+- `polygon`
+- `eip155:137`
+- `optimism`
+- `eip155:10`
+- `avalanche`
+- `eip155:43114`
+- `zksync`
+- `eip155:324`
+- `linea`
+- `eip155:59144`
+- `celo`
+- `eip155:42220`
+- `sei`
+- `eip155:1329`
+- `sonic`
+- `eip155:146`
+- `unichain`
+- `eip155:130`
+- `worldchain`
+- `eip155:480`
+- `ink`
+- `eip155:57073`
+- `monad`
+- `eip155:143`
+- `hyperevm`
+- `eip155:999`
+- `bnb`
+- `eip155:56`
+- `gnosis`
+- `eip155:100`
+- `scroll`
+- `eip155:534352`
+- `mantle`
+- `eip155:5000`
+- `xlayer`
+- `eip155:196`
+- `injective`
+- `eip155:1776`
+- `cronos`
+- `eip155:25`
+- `xdc`
+- `eip155:50`
+- `morph`
+- `eip155:2818`
+- `pharos`
+- `eip155:1672`
+- `plume`
+- `eip155:98866`
+- `codex`
+- `eip155:81224`
+- `plasma`
+- `eip155:9745`
+- `edge`
+- `eip155:3343`
+- `arc`
+- `eip155:5042`
+- `evm`
+
 ### Autonomous payment flow
 
 Autonomous agents should first attempt delegated payment when a connected wallet and sufficient balance are available.
