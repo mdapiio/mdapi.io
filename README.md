@@ -231,6 +231,92 @@ A paid token comes from a 402 answer:
 
 A rail may take more than one stablecoin (USDC, USDT or DAI, where each is issued on that network), and the payment names the asset it received.
 
+## `chain` values
+
+Values accepted by `chain` (registry keys, CAIP-2 network ids, and `evm`):
+
+- `solana`
+- `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`
+- `tron`
+- `tron:mainnet`
+- `stellar`
+- `stellar:pubnet`
+- `sui`
+- `sui:mainnet`
+- `aptos`
+- `aptos:1`
+- `near`
+- `near:mainnet`
+- `algorand`
+- `algorand:mainnet`
+- `xrpl`
+- `xrpl:mainnet`
+- `ton`
+- `ton:mainnet`
+- `base`
+- `eip155:8453`
+- `arbitrum`
+- `eip155:42161`
+- `ethereum`
+- `eip155:1`
+- `polygon`
+- `eip155:137`
+- `optimism`
+- `eip155:10`
+- `avalanche`
+- `eip155:43114`
+- `zksync`
+- `eip155:324`
+- `linea`
+- `eip155:59144`
+- `celo`
+- `eip155:42220`
+- `sei`
+- `eip155:1329`
+- `sonic`
+- `eip155:146`
+- `unichain`
+- `eip155:130`
+- `worldchain`
+- `eip155:480`
+- `ink`
+- `eip155:57073`
+- `monad`
+- `eip155:143`
+- `hyperevm`
+- `eip155:999`
+- `bnb`
+- `eip155:56`
+- `gnosis`
+- `eip155:100`
+- `scroll`
+- `eip155:534352`
+- `mantle`
+- `eip155:5000`
+- `xlayer`
+- `eip155:196`
+- `injective`
+- `eip155:1776`
+- `cronos`
+- `eip155:25`
+- `xdc`
+- `eip155:50`
+- `morph`
+- `eip155:2818`
+- `pharos`
+- `eip155:1672`
+- `plume`
+- `eip155:98866`
+- `codex`
+- `eip155:81224`
+- `plasma`
+- `eip155:9745`
+- `edge`
+- `eip155:3343`
+- `arc`
+- `eip155:5042`
+- `evm`
+
 Important: The token issued in the 402 response MUST be used exactly. Using an old or replaced token will be rejected.
 
 A payment is matched to an invoice by the address the `402` answer names: send that address the amount it states, and nothing else has to travel with the transfer. An automatic x402 payment (v1 or v2) reads the same `payTo` from the answer instead of the prose, so a client that pays on one rail never has to ask which rail the invoice belongs to. A payment sent anywhere else is not credited.
@@ -316,7 +402,7 @@ The full guide: https://mdapi.io/docs/streaming
 - **429 Rate Limited** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"rate_limited"}` - or `"code":"resource_limit"` when the same resource was asked for more often than its own hourly bucket allows, or `"code":"invoice_limit"` when one caller asks for more new payment requests than its own hourly bucket allows (a retry that carries the token it was handed reuses that invoice instead of asking for a new one).
 - **500 Server Error** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"server_error"}`.
 - **502 Source Unavailable** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"source_unavailable"}` plus a `source` object naming the status the source itself answered with; nothing was charged.
-- **503 Unavailable** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"ai_unavailable"}` when the AI provider failed after every channel, or `"code":"insufficient_funds"` when the amount received does not cover the model work the request needs. Neither is charged, and in both cases the document itself still converts without a prompt (`result=markdown`).
+- **503 Unavailable** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"ai_unavailable"}` when the AI provider failed after every channel, `"code":"payment_rail_unavailable"` when no account address can be issued on the payment rail the request named, or `"code":"insufficient_funds"` when the amount received does not cover the model work the request needs. None is charged, and the document itself still converts without a prompt (`result=markdown`).
 
 Every error carries a stable `code` string next to the HTTP status - in the JSON body as `code`, and in the `X-MDAPI-Error-Code` header for the plain-markdown responses. **Branch on the code, never on the message text**; the codes are durable, the messages are not.
 
