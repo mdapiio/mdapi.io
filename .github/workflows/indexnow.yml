@@ -1,0 +1,30 @@
+name: indexnow
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit changed URLs to IndexNow
+        run: |
+          node --input-type=module - <<'NODE'
+          const key = '3f396216d121d63ad56c0229e5c4001d';
+          const sm = await fetch('https://mdapi.io/sitemap.xml').then((r) => r.text());
+          const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+          const urls = [...sm.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => {
+            const loc = (/<loc>([^<]+)<\/loc>/.exec(m[1]) || [])[1];
+            const lastmod = (/<lastmod>([^<]+)<\/lastmod>/.exec(m[1]) || [])[1];
+            return { loc, lastmod };
+          }).filter((u) => u.loc && u.lastmod && u.lastmod >= yesterday).map((u) => u.loc);
+          if (!urls.length) { console.log('no changed URLs'); process.exit(0); }
+          const res = await fetch('https://api.indexnow.org/indexnow', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ host: 'mdapi.io', key, keyLocation: 'https://mdapi.io/' + key + '.txt', urlList: urls }),
+          });
+          console.log('IndexNow', res.status, urls.length, 'URLs');
+          if (res.status !== 200 && res.status !== 202) process.exit(1);
+          NODE
