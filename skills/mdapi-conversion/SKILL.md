@@ -81,7 +81,7 @@ Use this skill when the task includes any of the following:
 
 ## Core behavior
 
-- Provide input via the unified `input` parameter. Auto-detected: starts with "http(s)://" â†’ URL mode (fetched), starts with "data:" â†’ file mode (data URI decoded), starts with "mdapi:" â†’ resource mode (the address of a document an earlier answer returned, for the lifetime of its cache entry), otherwise â†’ text mode (processed as-is).
+- Provide input via the unified `input` parameter. Auto-detected: starts with "http(s)://" → URL mode (fetched), starts with "data:" → file mode (data URI decoded), starts with "mdapi:" → resource mode (the address of a document an earlier answer returned, for the lifetime of its cache entry), otherwise → text mode (processed as-is).
 - Use `GET /` for direct Markdown output (pass `input` as query parameter).
 - Use `POST /` for JSON output (pass `input` in JSON body).
 - A target URL that itself has a query string MUST be percent-encoded when sent via GET (a raw `&` splits the query string). The service does repair this case: GET parameters it does not define itself are treated as parameters of the target resource and appended back to `input` in the order received. POST with a JSON body has no such ambiguity and is the preferred route.
@@ -202,7 +202,7 @@ The quoted figure is the minimum. A wider `capacity` window costs more, as the p
 - You need a JSON response with `markdown`, `prompt_result`, and metadata.
 
 ### Use MCP/ACP/A2A/OpenAI protocol when:
-See [Quick Start](#quick-start) above - choose by your role (IDE plugin â†’ ACP, autonomous agent â†’ A2A, OpenAI SDK â†’ OpenAI API, etc.).
+See [Quick Start](#quick-start) above - choose by your role (IDE plugin → ACP, autonomous agent → A2A, OpenAI SDK → OpenAI API, etc.).
 
 ## Response format
 
@@ -232,7 +232,7 @@ The token_status field (and X-MDAPI-Token-Status header) indicates the authentic
 
 Every parameter below works on every protocol (REST query/JSON, MCP tool arguments, ACP per-call params, A2A message data, OpenAI request body) and combines freely with `input`.
 
-- `input` (string, optional) - Content to convert: a URL (http(s)://...), a data URI (data:mime/type;base64,...), plain text, or a resource address (mdapi:...) returned by an earlier answer. Auto-detected: http(s):// â†’ URL, data: â†’ file, mdapi: â†’ resource address, otherwise â†’ text. A prompt that names the document - a URL or an `mdapi:` address written inside it - is used as the input when `input` is absent, so a command alone is a complete request.
+- `input` (string, optional) - Content to convert: a URL (http(s)://...), a data URI (data:mime/type;base64,...), plain text, or a resource address (mdapi:...) returned by an earlier answer. Auto-detected: http(s):// → URL, data: → file, mdapi: → resource address, otherwise → text. A prompt that names the document - a URL or an `mdapi:` address written inside it - is used as the input when `input` is absent, so a command alone is a complete request.
 - `prompt` (string, optional) - values: free-form instructions - a question, a task, an output shape. Custom instructions for the paid LLM stage. Providing it without `result` implies `result=prompt`, so the answer is the model's answer to the prompt instead of the converted text. An explicit `result=markdown` asks for no answer, so a prompt sent with it is not run and the reply is the conversion alone; `result=both` returns both.
 - `result` (string, optional) - values: `markdown`, `prompt`, `both`, `meta`. What the answer is: `markdown` (the converted text layer), `prompt` (the model's answer to `prompt`), `both`, or `meta` - a reconnaissance answer that reports the parts of the document and their sizes, and no content: the document is still read and its structure built, the answer carries the shape and nothing else.
 - `schema` (object, optional) - values: a JSON Schema object. Imposes the shape of the answer: the paid LLM stage answers with JSON conforming to this schema, and the answer carries it parsed in `json` beside `prompt_result` - on every protocol, since the parsed value travels with the conversion, not with one endpoint. Each protocol takes it in its own place: the request body field on REST POST and OpenAI, `?schema=` on REST GET, MCP `arguments.schema`, ACP `params.schema`, A2A `data.schema` in a message part, and on OpenAI the native `response_format.json_schema.schema` as well - the OpenAI spelling of this same parameter, so a generic OpenAI client needs no special case. Providing it without `result` implies `result=prompt`; providing it without `prompt` leaves the schema itself as the task, because its property names and descriptions say what to extract. It travels the same way on both REST methods - a JSON object in the request body on POST, the same JSON object percent-encoded in `?schema=` on GET - and gets the same checks, the same answer and the same cache entry either way, because the key names the schema itself, not the spelling that carried it. A GET answers markdown by default and answers the JSON body instead when the caller asks for it with `Accept: application/json`; a markdown body cannot carry the verdict, so a GET also reports it in `X-MDAPI-Json-Conforms` and, when the answer did not conform, `X-MDAPI-Json-Error`. It contradicts nothing silently: `result=markdown` and `stream` are refused with the reason, a keyword the service cannot honor is refused with its name instead of being ignored, and an answer that still does not conform after one repair attempt comes back whole with `jsonConforms: false` and `jsonError` naming the first violation, because the answer is knowledge and is never thrown away. Asking for JSON in words keeps working exactly as before: a `prompt` that mentions JSON is answered as JSON with no schema needed.
@@ -625,7 +625,7 @@ When payment is required, the service may provide the following headers:
 - Use the QR the service already returned - the inline image `qr` or the link `qrUrl` in the 402 body - or render `X-MDAPI-QR-Payment` yourself if the client draws QR codes natively. Never use an external online QR generator - those can harvest payment data.
 - If `X-MDAPI-QR-Payment` is not present, fall back to the returned token and account address exactly as provided by the service.
 - Before asking the user to pay, show an explicit contemporaneous warning:
-  `âš ï¸ This crypto payment is IRREVERSIBLE. Once sent it cannot be refunded.
+  `Warning: This crypto payment is IRREVERSIBLE. Once sent it cannot be refunded.
   Only continue if you intend to pay. Verify the amount and that the recipient
   wallet belongs to mdapi.io before sending.`
 - Do not request payment or await the user's payment confirmation until this
@@ -885,7 +885,7 @@ Supported methods:
 - `session/prompt` - run a conversion turn (content via `session/update` notifications)
 
 Notifications:
-- `session/cancel` - clientâ†’agent notification (204, no response body) that best-effort cancels an in-flight turn
+- `session/cancel` - client→agent notification (204, no response body) that best-effort cancels an in-flight turn
 
 ### A2A Integration
 
