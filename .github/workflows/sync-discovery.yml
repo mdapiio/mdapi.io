@@ -1,0 +1,24 @@
+name: sync-discovery
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch canonical discovery documents
+        run: |
+          curl -fsS https://mdapi.io/skill.md -o skills/mdapi-conversion/SKILL.md
+          curl -fsS https://mdapi.io/about -o ABOUT.md
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then echo 'no changes'; exit 0; fi
+          git config user.name 'mdapi-sync'
+          git config user.email 'sync@mdapi.io'
+          git add skills/mdapi-conversion/SKILL.md ABOUT.md
+          git commit -m 'Sync discovery documents from mdapi.io'
+          git push
