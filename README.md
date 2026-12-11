@@ -1,6 +1,5 @@
 [![skills.sh](https://skills.sh/b/mdapiio/mdapi.io)](https://skills.sh/mdapiio/mdapi.io)
 
-
 # mdapi.io - Minimal Data API I/O: a content transformation layer primitive for AI systems.
 
 
@@ -884,7 +883,7 @@ Response:
     "contextId": "ctx_...",
     "status": {
       "state": "TASK_STATE_CANCELED",
-      "timestamp": "2027-10-27T17:00:00.000Z"
+      "timestamp": "2027-01-01T00:00:00.000Z"
     }
   }
 }
