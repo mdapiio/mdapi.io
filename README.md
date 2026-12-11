@@ -8,7 +8,7 @@ One request turns a URL, a file or text into AI-ready Markdown or structured dat
 curl 'https://mdapi.io/?input=https://example.com'
 ```
 
-The answer is the page as Markdown. Add `prompt` for a question over the document, `schema` for structured data, or `part` and `find` for a large document. A prompt is the paid stage; a conversion is from /usr/bin/bash.01.
+The answer is the page as Markdown. Add `prompt` for a question over the document, `schema` for structured data, or `part` and `find` for a large document. A prompt is the paid stage; a conversion is from 0.01 USD.
 
 ## What it is for
 
