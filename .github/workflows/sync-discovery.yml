@@ -14,7 +14,7 @@ jobs:
         run: |
           curl -fsS https://mdapi.io/.well-known/skill.md -o skills/mdapi-conversion/SKILL.md
           curl -fsS https://mdapi.io/about -o ABOUT.md
-          { echo '[![skills.sh](https://skills.sh/b/mdapiio/mdapi.io)](https://skills.sh/mdapiio/mdapi.io)'; echo; curl -fsS https://mdapi.io/; } > README.md
+          curl -fsS https://mdapi.io/ -o ROOT.md
           curl -fsS https://mdapi.io/mcp -o mcp/mdapi/server.js
           echo >> mcp/mdapi/server.js
       - name: Commit changes
@@ -22,6 +22,6 @@ jobs:
           if git diff --quiet; then echo 'no changes'; exit 0; fi
           git config user.name 'mdapi-sync'
           git config user.email 'sync@mdapi.io'
-          git add skills/mdapi-conversion/SKILL.md ABOUT.md README.md mcp/mdapi/server.js
+          git add skills/mdapi-conversion/SKILL.md ABOUT.md ROOT.md mcp/mdapi/server.js
           git commit -m 'Sync discovery documents from mdapi.io'
           git push
