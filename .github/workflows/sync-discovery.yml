@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fetch canonical discovery documents
         run: |
-          curl -fsS https://mdapi.io/skill.md -o skills/mdapi-conversion/SKILL.md
+          curl -fsS https://mdapi.io/.well-known/skill.md -o skills/mdapi-conversion/SKILL.md
           curl -fsS https://mdapi.io/about -o ABOUT.md
           { echo '[![skills.sh](https://skills.sh/b/mdapiio/mdapi.io)](https://skills.sh/mdapiio/mdapi.io)'; echo; curl -fsS https://mdapi.io/; } > README.md
           curl -fsS https://mdapi.io/mcp -o mcp/mdapi/server.js
