@@ -16,8 +16,7 @@ jobs:
           curl -fsS https://mdapi.io/about -o ABOUT.md
           { echo '[![skills.sh](https://skills.sh/b/mdapiio/mdapi.io)](https://skills.sh/mdapiio/mdapi.io)'; echo; curl -fsS https://mdapi.io/; } > README.md
           curl -fsS https://mdapi.io/mcp -o mcp/mdapi/server.js
-          printf '
-' >> mcp/mdapi/server.js
+          echo >> mcp/mdapi/server.js
       - name: Commit changes
         run: |
           if git diff --quiet; then echo 'no changes'; exit 0; fi
