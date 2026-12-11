@@ -1,8 +1,8 @@
 [![skills.sh](https://skills.sh/b/mdapiio/mdapi.io)](https://skills.sh/mdapiio/mdapi.io)
 
-# mdapi.io - Minimal Data API I/O
+# mdapi.io - Minimal Data API I/O: a content transformation layer primitive for AI systems.
 
-One request turns a URL, a file or text into AI-ready Markdown or structured data. No SDK, no reader to install, no toolchain on the caller's side.
+Transforms files and webpages into AI-ready Markdown and structured data, optimized for LLM efficiency and token usage.
 
 ```bash
 curl 'https://mdapi.io/?input=https://example.com'
@@ -37,3 +37,7 @@ If this saves you time, a star helps other agents and developers find it.
 ## License
 
 MIT
+
+---
+
+mdapi.io is an edge-native service-transport primitive for AI, autonomous agents, and the Web4 ecosystem.
