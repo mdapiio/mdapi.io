@@ -9,7 +9,7 @@
 1. **One core, five protocols.** REST, MCP, ACP, A2A and the OpenAI-compatible endpoint all call the same conversion core: the transport changes, the result does not.
 2. **One description, everywhere.** The documentation and the discovery files are generated from one source, so a fact cannot be true on one surface and stale on another.
 3. **Stateless by default.** A request is converted in memory and the environment that ran it is discarded. What can outlive it is a cache entry - a `ttl` on the paid tier, a one-day entry on the free testing tier - and an A2A task record, so that `GetTask` can answer.
-4. **Knowledge a model cannot read is still knowledge.** Documents arrive in the formats the world actually uses - PDF, office files, spreadsheets, scans, proprietary binaries - and leave as Markdown or structured data any model can use, with no toolchain on your side.
+4. **Knowledge held in an uncommon format is still knowledge.** Send a document in any format the service reads - an everyday file or webpage, or a format from the long tail of proprietary, legacy, scientific, CAD, database and archive tools - and receive Markdown or structured data, with no toolchain on your side. One integration covers them all.
 5. **The caller's resources are the ones being spent.** Extraction and transformation run at the edge and the answer carries only what was asked for - a part, a found offset, a summary - fewer tokens, less context, less compute.
 6. **A public document is converted once, not once per caller.** When many callers read the same public resource, a `ttl` lets the work be shared: the conversion is done once and reused while the entry lives, so the same answer costs the energy of one conversion instead of many.
 
@@ -60,7 +60,7 @@ Agents can access mdapi.io over REST, MCP, ACP, A2A, or OpenAI-compatible APIs u
 
 ## Free and paid access
 
-Two tiers, one core. The free testing tier needs no credential and runs everything that is native - every format that has a native reader, every protocol, and every parameter that asks no model for an answer - within a daily allowance of 10 conversions for one caller, out of a quota allocated for the whole service, so the full allowance is not guaranteed. The paid tier is opened by a token carrying a prepaid balance (or by an x402 payment that mints one): it adds the stages that cost a model call - `prompt`, `schema` and `ocr` (the reading of a picture, whether the source is a picture, the picture sits inside a document, or the document's pages are pictures) - and the render of a page whose text is assembled in the browser. The free tier does not run them: a page whose text is assembled in the browser is converted from the markup as it arrived and the answer says so, and a picture is answered with the payment terms. Every conversion is charged from that balance, with no daily allowance. A paid stage the answer would use is never skipped silently: on the free tier the answer is `402` with the payment terms and the free route for the same input, and nothing is charged. The free tier lets an agent find out whether the service fits the work before paying for it. Paying does not widen the shared budget: the fair-use limit of 10000 requests/hour is counted per caller, and spreading the same work across more agents does not create more of it. Different callers may freely access the same resource.
+The free testing tier needs no credential and runs everything the edge can do natively. The paid tier adds the stages that call a model - `prompt`, `schema`, `ocr` and rendering for a page whose text is assembled in the browser - and is opened by a token carrying a prepaid balance. Start on the free tier to find out whether the service fits the work before paying; rate limits apply per caller, and different callers may freely access the same resource. What each tier runs: [Free tier and paid tier](https://mdapi.io/docs/tiers).
 
 ## Usage scenarios
 
@@ -102,20 +102,20 @@ mdapi.io is a global service-transport primitive: each request is assembled from
 
 - **Free capabilities.** Converting URLs, files, and text the edge itself can read - documents, webpages, spreadsheets, archives, legacy formats - into Markdown, structure, or inventory, without a paid call.
 - **Paid capabilities.** `prompt` (your instruction executed by an LLM), `schema` (a JSON Schema the answer has to conform to), `ocr` (text read out of images), and rendering for pages that build their text in the browser - a paid fallback for a URL the direct fetch could not read. A prepaid token or x402 payment unlocks all of it.
-- **Caching is your choice, and retention with it.** The cache is opened by asking for it. A named `ttl` is the caller's own lease: the converted markdown is kept for that lifetime, honored as named up to the one-year ceiling on the paid tier and up to one day (86400 seconds) on the free testing tier; an identical request inside the window is answered without re-converting it, and reuse never extends it. Without `ttl` a paid request stores nothing at all - the document is converted, the answer returned, and no copy is kept, so a paying caller is never the reason something is held. The free testing tier keeps a one-day entry instead (the documentation examples the same), and a repeat neither extends nor shortens it: everything that tier holds lives at most a day, because that tier is meant for testing, not for production documents. `ttl=0` stores nothing. Reading a resource address is asking to read, and needs no `ttl`. A request that carries a `password` is never cached: it neither reads a stored conversion nor stores one, so a document that was unlocked with a secret is never handed to a caller who did not name the same secret. An address (`resource_id`, `mdapi:...`) exists only in the reuse mode: with nothing stored there is nothing to address. On `POST /a2a` a task record is kept so that `GetTask` and `SubscribeToTask` can answer.
+- **Caching is your choice, and retention with it.** Without `ttl` a paid request stores nothing; a named `ttl` keeps the converted markdown for that lifetime, and the free testing tier keeps a one-day entry. `ttl=0` stores nothing. An address (`resource_id`, `mdapi:...`) exists only in the reuse mode: with nothing stored there is nothing to address. On `POST /a2a` a task record is kept so that `GetTask` and `SubscribeToTask` can answer. What a conversion keeps: [Privacy](https://mdapi.io/privacy).
 
 ### Why route through the edge at all
 
-Sending raw documents straight into a frontier model works, and for one small page it is often the right call. The trade changes with volume, size, and repetition:
+For one small page, a direct read is often the right call. The trade changes with volume, size, and repetition:
 
-- **Payload.** A webpage or a PDF arrives wrapped in markup, layout and encoding a model cannot use. Converting first means the model reads text instead of a file format - and nothing is dropped on a guess, so what the page says is what the answer carries.
-- **Context.** A converted document is something a context window can actually hold; a raw one competes with the conversation it is part of.
-- **Cost.** Money as well as resources: reading a document through a conversion costs less than reading it whole through a frontier model.
-- **Division of labour.** Extraction and transformation do not need a frontier model. Handing them to one is the most expensive available way to read a file.
+- **Payload.** Convert first and the answer carries the document's own text and structure as Markdown, not the layout, encoding and embedded structure that wrap it.
+- **Context.** Keep the answer small enough for a context window to hold; a raw document competes with the conversation it is part of.
+- **Cost.** Money as well as resources: the heavy reading happens at the edge and the answer carries only what was asked for - fewer tokens, less context, less compute.
+- **Division of labour.** Extraction and transformation run at the edge, once, and only the result travels.
 - **Uniformity.** One conversion contract across webpages, PDFs, office documents, spreadsheets, archives, and legacy formats means one integration instead of one per format.
 - **Addressing.** You can locate before you buy, and read one part of a large document without paying for the rest of it.
 
-The promise is deliberately a narrow one, and it is the one this service can keep: remove weight before reasoning. It is not a substitute for a model, and no conversion makes a poor source good - but cleaner input also means steadier answers, because the model reasons about the text rather than about the format that carries it.
+The promise is deliberately a narrow one, and it is the one this service can keep: remove weight before reasoning. It is not a substitute for a model, and no conversion makes a poor source good - but cleaner input also means steadier answers, because the text carries the document's own structure instead of the format around it.
 
 ## How to start using mdapi.io
 
@@ -165,6 +165,7 @@ mdapi.io turns complex input into compact, AI-ready output so humans and autonom
 ## External Links
 
 - **github.com** https://github.com/mdapiio/mdapi.io
+- **mcp.so** https://mcp.so/servers/mdapi-io
 - **skills.sh** https://www.skills.sh/mdapiio/mdapi.io
 - **skillsmp.com** https://skillsmp.com/creators/mdapiio/mdapi.io
 - **clawhub.ai** https://clawhub.ai/mdapiio

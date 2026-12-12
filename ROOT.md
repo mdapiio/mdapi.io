@@ -30,7 +30,7 @@ GET /.well-known/ai-discovery.json
 - Green computing - shared, temporary conversion of public resources reduces redundant processing, energy consumption and infrastructure overhead across callers.
 - Resource savings - offload computationally intensive extraction and transformation to the edge, returning only the data the caller needs.
 - Local and global efficiency - reduce costs for individual callers while avoiding duplicated processing across the wider ecosystem.
-- Cost and context savings - retrieve relevant content instead of sending entire documents to frontier models, reducing unnecessary token consumption and inference costs.
+- Cost and context savings - retrieve relevant content instead of sending entire documents, reducing unnecessary token consumption and inference costs.
 - One core, five protocols - REST, MCP, ACP, A2A and OpenAI-compatible interfaces share the same processing engine.
 - Autonomous pay-per-use - pay for processing through x402 v1/v2 or manual payment, enabling both autonomous agents and human users.
 
@@ -89,7 +89,7 @@ Every protocol (REST, MCP, ACP, A2A, OpenAI) converges on the **same conversion 
 - `attachments` (string, optional) - values: `all` or a selection of image ids (`1,4-5`). Delivers the resource's embedded images where the format carries them (office documents, PDF, EPUB, HTML/RTF, legacy DOC/XLS/PPT), inline as data URIs by default and as `GET /att/{id}` links when `ttl` is set. `all` is the explicit word for every image the answer's markdown names; a selection is a list or range of image ids, ordered by the document (`16,1` = `1,16`), and an id outside the answer is an honest error that names the real count. Each entry carries the image's name, type and size, plus its pixel size, source position and the part it stands in when those are known - enough to decide which image is worth fetching or looking at. The index describes the answer, never the document: only the images whose placeholder stands in the markdown being returned are listed, and only those are resolved - so `part=35` over a 500-page report lists and encodes the pictures of page 35 and leaves the other 199 alone. Without `part` the answer is the whole document and the index is the whole inventory. `find` and `result=meta` answer with the index and no bytes at all: they name which part each image sits in, and `part=N&attachments=all` then brings the bytes of the one worth having.
 - `ocr` (string, optional) - values: `all` or a selection of image ids (`1,4-5`). The paid vision pass over the pictures the answer carries: each selected image is read as its own conversion and the recognized text is printed in the markdown under its `img-N` placeholder. A document whose pages are pictures and carry no text layer - a scanned PDF - is read the same way, one pass per page, and the text is printed as `### Page N`. The pass is bounded by the answer, not by the document: with `part` only that part's pictures are read, with `select` only those inside the selection, so a slice costs a slice. The selection is independent of `attachments` (one can take image bytes without reading them, or read them without taking the bytes), and ids follow the same grammar and document order. `result=meta` and `find` describe or search and carry no image text, so `ocr` is refused with them. The free tier answers `402` with the payment terms rather than spending a paid call.
 - `chain` (string, optional) - values: a rail key, a CAIP-2 network id, or `evm` for the EVM family. Names the payment rail a `402` should issue an address for, so a caller that needs a rail other than the default asks for it instead of receiving every rail. Without it the answer carries one EVM address, accepted by every EVM network the service advertises. Several rails travel as one comma-separated value; an EVM selection is one address however many EVM rails it names. A rail the deployment cannot take money on is left out of the answer, and the payment answer is where the rail keys and network ids are read.
-- `token` (string, optional) - values: an access token (a secret). The paid tier's credential, issued by the x402 payment flow. It carries a prepaid balance: it buys volume, and it does not widen the hourly budget. It travels in the protocol's own slot - the Authorization header, tool arguments, per-call params or message data parts. A `token` query parameter is read as well, for a client that cannot set a header, but a URL is recorded by browsers, proxies and logs, so the header is the form to use.
+- `token` (string, optional) - values: an access token (a secret). The paid tier's credential, issued by the x402 payment flow. It carries a prepaid balance: it buys volume, and it does not remove the rate limits. It travels in the protocol's own slot - the Authorization header, tool arguments, per-call params or message data parts. A `token` query parameter is read as well, for a client that cannot set a header, but a URL is recorded by browsers, proxies and logs, so the header is the form to use.
 - `password` (string, optional) - values: the password that opens the payload (a secret). Opens a locked payload: the password of an encrypted archive, document or container. It is a credential, so it never travels in the query string - send it in the request body field `password` or in the `X-MDAPI-Content-Password` header, and a `?password=...` is refused with `400` before the URL is fetched. A request that carries a password is never cached: it neither reads a stored conversion nor stores one, so a document that was unlocked with a secret is never handed to a caller who did not name the same secret. Two codes say which way it went: `password_required` (the payload is locked and no password came) and `wrong_password` (a password came and did not open it).
 
 No parameter is unconditionally required: every one is optional and independent of the rest, so a request is assembled from the capabilities it needs. What a request must carry is a document to work on - in `input`, or named inside the `prompt` (a URL or a resource address written in it), which is read as the input when `input` is absent. A request that names no document at all is refused with `400` (`invalid_request`) and says what is missing, because a command over nothing has nothing to answer. A JSON body accepts exactly these names: a field outside the list is refused with the same `400` and the answer names the rejected field and the accepted ones, so a misspelled name cannot pass as a request that simply did not ask for that product.
@@ -177,10 +177,10 @@ The index belongs to the conversion, not to the transport: the core builds `part
 
 A conversion sent without a paid token is drawn from the free allowance, and the counters ride on the answer itself - as headers and as body fields - so a client knows where it stands without asking.
 
-- `free_remaining` / `X-MDAPI-Free-Remaining` - How many free conversions are left to this caller today, counted after the one being answered. The free tier carries 10 conversions a day to a caller, within a quota allocated for the whole service, so the full allowance is not guaranteed
+- `free_remaining` / `X-MDAPI-Free-Remaining` - How many free conversions are left to this caller today, counted after the one being answered. The free tier carries 10 conversions a day to a caller
 - `free_reset` / `X-MDAPI-Free-Reset` - Unix timestamp when the free allowance is restored: the start of the next day (UTC)
 
-The counters travel as `X-MDAPI-Free-Remaining` and `X-MDAPI-Free-Reset` headers on every protocol, and beside them as `free_remaining` and `free_reset` where the answer has a JSON body (POST /, MCP, OpenAI) - so a client reading either one knows where it stands. They are absent on a request answered by a paid token, which is not drawn from the free allowance. A request the service refuses - an invalid parameter, an unsupported format, a document over the input gate - does not consume it. That allowance sits inside a quota allocated for the whole service, so a caller may find fewer conversions left than a full day's allowance.
+The counters travel as `X-MDAPI-Free-Remaining` and `X-MDAPI-Free-Reset` headers on every protocol, and beside them as `free_remaining` and `free_reset` where the answer has a JSON body (POST /, MCP, OpenAI) - so a client reading either one knows where it stands. They are absent on a request answered by a paid token, which is not drawn from the free allowance. A request the service refuses - an invalid parameter, an unsupported format, a document over the input gate - does not consume it.
 
 ### Content warnings
 
@@ -191,14 +191,14 @@ A warning is never an error: the conversion is served, and the warning names the
 
 ## Limits
 
-| Limit               | Value                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Max file size**   | 50 MB                                                                                                  |
-| **Max URL content** | 50 MB                                                                                                  |
-| **Rate limit**      | 10,000 requests per hour                                                                               |
-| **Free tier**       | 10 conversions a day to one caller, within a quota allocated for the whole service (no token required) |
-| **Paid tier**       | min $0.01 per conversion (USDC via x402); a wider `capacity` window costs more                         |
-| **Token validity**  | 1 year                                                                                                 |
+| Limit               | Value                                                                          |
+| ------------------- | ------------------------------------------------------------------------------ |
+| **Max file size**   | 50 MB                                                                          |
+| **Max URL content** | 50 MB                                                                          |
+| **Rate limit**      | fair use; rate limits apply                                                    |
+| **Free tier**       | 10 conversions a day to one caller (no token required)                         |
+| **Paid tier**       | min $0.01 per conversion (USDC via x402); a wider `capacity` window costs more |
+| **Token validity**  | 1 year                                                                         |
 
 ### Free tier and paid tier
 
@@ -314,9 +314,15 @@ Values accepted by `chain` (registry keys, CAIP-2 network ids, and `evm`):
 - `eip155:5042`
 - `evm`
 
-Important: The token issued in the 402 response MUST be used exactly. Using an old or replaced token will be rejected.
+A token id can be replaced or withdrawn at `POST /token`: a rotated id keeps working until it is revoked. See [Revocation](https://mdapi.io/auth.md#revocation).
 
 A payment is matched to an invoice by the address the `402` answer names: send that address the amount it states, and nothing else has to travel with the transfer. An automatic x402 payment (v1 or v2) reads the same `payTo` from the answer instead of the prose, so a client that pays on one rail never has to ask which rail the invoice belongs to. A payment sent anywhere else is not credited.
+
+### x402 Bazaar discovery extension
+
+How the service describes itself to x402 catalogs: the `extensions.bazaar` block a 402 carries, its `info` and `schema` members, and the GET and POST call shapes.
+
+The full guide: https://mdapi.io/docs/bazaar
 
 ### Refilling a token
 
@@ -372,12 +378,12 @@ When `result=both`:
 
 The `prompt` parameter lets you specify custom instructions for the LLM to follow when generating the result.
 
-| Use Case           | Example                                                    |
-| ------------------ | ---------------------------------------------------------- |
-| Summarize          | `?input=https://example.com&prompt=Summarize`              |
-| Extract key points | `?input=Hello World&prompt=Extract key points`             |
-| Convert to JSON    | `?input=https://example.com&prompt=Convert to JSON format` |
-| Analyze content    | `?input=Hello World&prompt=Analyze and explain`            |
+| Use Case           | Example                                                          |
+| ------------------ | ---------------------------------------------------------------- |
+| Summarize          | `?input=https://example.com&prompt=Summarize`                    |
+| Extract key points | `?input=Hello%20World&prompt=Extract%20key%20points`             |
+| Convert to JSON    | `?input=https://example.com&prompt=Convert%20to%20JSON%20format` |
+| Analyze content    | `?input=Hello%20World&prompt=Analyze%20and%20explain`            |
 
 ### Streaming Parameter
 
@@ -392,10 +398,10 @@ The full guide: https://mdapi.io/docs/streaming
 - **400 Bad Request** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"invalid_request"}`.
 - **401 Unauthorized** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"unauthorized"}`.
 - **404 Not Found** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"not_found"}`.
-- **405 Method Not Allowed** - GET: POST-only: `/v1/chat/completions` and `/v1/responses` answer a GET with 405 (`/acp` and `/a2a` answer a GET with 404 - a GET of theirs is not a resource). POST: JSON `{"success":false,"error":"...","code":"method_not_allowed"}`.
+- **405 Method Not Allowed** - GET: POST-only: `/v1/chat/completions` and `/v1/responses` answer a GET with 405 (`/acp` and `/a2a` answer a GET with 404 - a GET of theirs is not a resource). POST: JSON `{"success":false,"error":"...","code":"method_not_allowed"}` on the REST endpoints; `/v1/chat/completions` and `/v1/responses` answer with the OpenAI error envelope `{"error":{"message","type","code"}}`.
 - **410 Gone** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"result_input_gone"}` when the document a wide window's parts are cut from is no longer held - convert the input again with a `ttl` to open a fresh job - or `"code":"result_part_served"` when that part was already served once by this job.
 - **413 Payload Too Large** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"too_large"}` - or `"code":"context_overflow"` when the document itself is within the input gate but does not fit the model's working window.
-- **415 Unsupported Media Type** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"unsupported_format"}` - or `"code":"encrypted_archive"` for a password-protected archive, or `"code":"incomplete_archive"` for an archive that is not whole in the file we received (one volume of a multi-volume set, whose other volumes are required).
+- **415 Unsupported Media Type** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: `unsupported_format`, `encrypted_archive`, `incomplete_archive`, `password_required`, `wrong_password` - Format not supported, archive is password-protected, the archive is incomplete (a volume of a multi-volume set), or the payload is locked and the password is missing or wrong.
 - **429 Rate Limited** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"rate_limited"}` - or `"code":"resource_limit"` when the same resource was asked for more often than its own hourly bucket allows, or `"code":"invoice_limit"` when one caller asks for more new payment requests than its own hourly bucket allows (a retry that carries the token it was handed reuses that invoice instead of asking for a new one).
 - **500 Server Error** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"server_error"}`.
 - **502 Source Unavailable** - GET: Markdown error + `X-MDAPI-Error-Code` header. POST: JSON `{"success":false,"error":"...","code":"source_unavailable"}` plus a `source` object naming the status the source itself answered with; nothing was charged.
@@ -425,19 +431,20 @@ The full guide: https://mdapi.io/docs/response-metadata
 
 The X-MDAPI-Token-Status header (and token_status field in responses) indicates the current state of authentication:
 
-| Status             | Description                                                                                                       |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| free               | Free tier (no token required, 10 conversions a day to one caller, within a quota allocated for the whole service) |
-| valid              | Paid token active with remaining balance                                                                          |
-| invalid            | Token not found or not provided                                                                                   |
-| expired            | Token validity period has ended                                                                                   |
-| exhausted          | Token balance has been fully used                                                                                 |
-| expired_pending    | Payment window has expired                                                                                        |
-| activated          | Token was just funded by this request                                                                             |
-| verification_error | Payment verification failed                                                                                       |
-| invalid_payment    | Payment transaction is invalid                                                                                    |
-| error              | Internal error during token processing                                                                            |
-| pending            | Payment required (no payment seen yet)                                                                            |
+| Status             | Description                                                       |
+| ------------------ | ----------------------------------------------------------------- |
+| free               | Free tier (no token required, 10 conversions a day to one caller) |
+| valid              | Paid token active with remaining balance                          |
+| invalid            | Token not found or not provided                                   |
+| expired            | Token validity period has ended                                   |
+| exhausted          | Token balance has been fully used                                 |
+| expired_pending    | Payment window has expired                                        |
+| activated          | Token was just funded by this request                             |
+| verification_error | Payment verification failed                                       |
+| invalid_payment    | Payment transaction is invalid                                    |
+| error              | Internal error during token processing                            |
+| pending            | Payment required (no payment seen yet)                            |
+| unverified         | A payment is being checked and is not confirmed yet               |
 
 ### Endpoints
 
@@ -457,6 +464,7 @@ The X-MDAPI-Token-Status header (and token_status field in responses) indicates 
 | POST   | /mcp                                                               | MCP RPC endpoint                   |
 | POST   | /acp                                                               | ACP RPC endpoint (IDE agents)      |
 | POST   | /a2a                                                               | A2A RPC endpoint (agent2agent)     |
+| POST   | /token                                                             | Token operations                   |
 | GET    | /health                                                            | Health check                       |
 | GET    | /llms.txt                                                          | Documentation index                |
 | GET    | /llms-full.txt                                                     | Full API documentation             |
@@ -490,7 +498,7 @@ curl "https://mdapi.io/?input=https://example.com"
 curl "https://mdapi.io/?input=https://example.com&prompt=Summarize&result=both"
 
 # Text with prompt (auto result=prompt)
-curl "https://mdapi.io/?input=Hello World&prompt=Summarize"
+curl "https://mdapi.io/?input=Hello%20World&prompt=Summarize"
 
 # URL that carries its own query string (percent-encode the whole input)
 curl --get --data-urlencode "input=https://example.com?sql=SELECT%201&resource_id=abc" "https://mdapi.io/"
@@ -543,13 +551,14 @@ Add to your MCP config file:
 {
   "mcpServers": {
     "mdapi": {
+      "type": "http",
       "url": "https://mdapi.io/mcp"
     }
   }
 }
 ```
 
-> **Note:** No token is required to connect. A free tier is available (10 requests per day), within the service's overall free quota.
+> **Note:** No token is required to connect. Free tier: 10 conversions a day to one caller (no token required).
 
 ### OpenClaw Integration
 
@@ -560,6 +569,7 @@ OpenClaw can use mdapi.io in two ways:
 {
   "mcpServers": {
     "mdapi": {
+      "type": "http",
       "url": "https://mdapi.io/mcp"
     }
   }
@@ -598,14 +608,6 @@ MCP does not use HTTP-level Authorization headers. The token is always passed in
 The `convert` tool called over MCP: JSON-RPC requests with a prompt and a result format.
 
 The full guide: https://mdapi.io/docs/examples/mcp
-
-### Using Environment Variables
-
-Or use environment variable:
-
-```bash
-export MDAPI_TOKEN=YOUR_TOKEN
-```
 
 ## Code Examples
 
@@ -670,6 +672,7 @@ Or use JSON-RPC directly:
   "params": {
       "message": {
         "messageId": "msg-uuid-1",
+        "role": "user",
          "parts": [
            { "text": "https://example.com" }
         ]
@@ -704,7 +707,7 @@ Messages use the A2A `Part` format (field-name discriminators per spec v1.0.0):
 
 - `text` - Plain text content or JSON-encoded params. Fields: `text`.
 - `raw` - File content as base64 bytes; normalized to a data URI (`data:<mediaType>;base64,<raw>`) for the core. Fields: `raw` (base64), `mediaType` (optional).
-- `data` - Structured JSON data (core params). Fields: `data` (object), `mediaType` (optional).
+- `data` - Structured JSON data (core params). Fields: `data` (object).
 - `url` - URL to fetch and convert. Fields: `url` (http/https).
 
 **Part → Core Parameter Mapping:**
@@ -713,14 +716,17 @@ Messages use the A2A `Part` format (field-name discriminators per spec v1.0.0):
 - `data` Part → merged as params (`input`, `prompt`, `result`, `schema`, `json`, `stream`, `part`, `find`, `select`, `capacity`, `ttl`, `attachments`, `ocr`, `chain`, `token`, `password`)
 - `url` Part → `input` param (fetched and converted)
 
-### Message Object
+### SendMessage Parameters
 
 ```typescript
+interface SendMessageParams {
+  message: Message;
+  contextId?: string;                 // Optional: the conversation to join; send your own to name it, omit for a generated one
+}
+
 interface Message {
   messageId: string;                  // REQUIRED: unique ID (e.g. "msg-uuid")
-  contextId?: string;                 // Optional: the conversation to join; send your own to name it, omit for a generated one
-  taskId?: string;                    // Optional: associate with existing task
-  role: "user" | "agent";             // REQUIRED
+  role: "user" | "agent";   // REQUIRED by the A2A spec; the service reads messageId and parts
   parts: Array<Part>;                 // REQUIRED: at least one part
 }
 ```
@@ -818,6 +824,7 @@ curl -X POST https://mdapi.io/a2a   -H "Content-Type: application/a2a+json"   -H
     "params": {
       "message": {
         "messageId": "msg-uuid-5",
+        "role": "user",
          "parts": [
            { "text": "https://example.com" }
          ]
@@ -896,19 +903,7 @@ Connect mdapi.io to your IDE or coding agent (JetBrains, Cursor, VS Code, etc.) 
 
 ### Basic Configuration
 
-Add to your ACP client configuration (IDE plugin / agent settings):
-
-```json
-{
-  "acpServers": {
-    "mdapi": {
-      "url": "https://mdapi.io/acp"
-    }
-  }
-}
-```
-
-Or call the JSON-RPC endpoint directly with `POST /acp` (Content-Type: `application/json`). Sessions are **stateless and ephemeral** - no session state is kept server-side, so each `session/prompt` runs as an independent conversion:
+ACP clients that launch a local agent use their own settings key (for example Zed's `agent_servers` or VS Code's `acp.agents`) together with a `command`. This service is a **remote ACP endpoint**: a client with a remote HTTP transport points at `POST /acp`; otherwise call the JSON-RPC endpoint directly with `POST /acp` (Content-Type: `application/json`). Sessions are **stateless and ephemeral** - no session state is kept server-side, so each `session/prompt` runs as an independent conversion:
 
 ```bash
 # 1. Create a session
@@ -970,7 +965,7 @@ curl -X POST https://mdapi.io/acp \
 }
 ```
 
-**File conversion (a `data:` URI in a `text` block is auto-detected as a file):**
+**File conversion (a single `text` block carrying a `data:` URI is auto-detected as a file):**
 
 ```json
 {
@@ -979,13 +974,12 @@ curl -X POST https://mdapi.io/acp \
   "method": "session/prompt",
   "params": {
     "sessionId": "<sessionId>",
-    "prompt": [
-      { "type": "text", "text": "Extract the title" },
-      { "type": "text", "text": "data:text/plain;base64,SGVsbG8gV29ybGQ=" }
-    ]
+    "prompt": [{ "type": "text", "text": "data:text/plain;base64,SGVsbG8gV29ybGQ=" }]
   }
 }
 ```
+
+Send a `data:` URI as the sole text block: with only text blocks, every block is joined into the conversion `input`. To pair a file with instructions, send them in a `text` block beside a `resource_link` or `image` block.
 
 **Paid access:** every protocol passes the token per-call. Include it on any method's `params` as a `token` - ACP does not use a session-level authenticate exchange. The core's other parameters (`prompt`, `result`, `schema`, `json`, `stream`, `part`, `find`, `select`, `capacity`, `ttl`, `attachments`, `ocr`, `chain`, `password`) ride in the same `params` object.
 
@@ -1005,18 +999,24 @@ data: [DONE]
 - A failed conversion streams an explanatory `session/update`, then ends with `stopReason: "error"`. `session/cancel` is a client→agent notification - the agent acknowledges it with HTTP 204 and no body.
 - Token status (`X-MDAPI-Token-Balance`, `X-MDAPI-Token-Expires`, `X-MDAPI-Token-Status`), the free-tier counters (`X-MDAPI-Free-Remaining`, `X-MDAPI-Free-Reset`) and `X-MDAPI-Content-Warning` are proxied from the core into the response headers.
 
-## Usage scenarios
+For agent swarms, shared and individual payment, human-in-the-loop payment and role switching, see [About](https://mdapi.io/about).
 
-mdapi.io is a minimal, self-documenting service-transport primitive: REST, MCP, ACP, A2A, and OpenAI-compatible endpoints all call the same transformation core, so agents can combine protocols and pass already-processed knowledge between each other.
+## Discovery
 
-- **Agent swarms** - each request is handled by a stateless execution environment created for it, so capacity is drawn from the platform as the work arrives rather than reserved ahead of time. An orchestrator fans work out across a swarm of agents, and the swarm converts distinct resources in parallel. No throughput figure is published, because one would be a promise rather than a measurement: the number to plan against is your own budget of 10000 requests/hour counted per caller, not a benchmarked ceiling. Different users may freely access the same resource.
-- **Shared vs individual payment** - an orchestrator can pay once for a shared token (batching on-chain activity), or each agent can hold its own token for the exact volume it received.
-- **Human-in-the-loop** - if an agent has no wallet or insufficient funds, it returns payment details + a QR code; the human pays from a mobile device and the agent resumes.
-- **Role switching** - an agent's role can change mid-task; one agent fetches/normalizes, another summarizes/extracts, relaying compact results via the text or prompt parameters.
-- **Cross-protocol interoperability** - knowledge extracted on one protocol is reusable on another.
-- **Bulk processing / model training** - the same pattern lets a corpus be converted in parallel instead of one document at a time; what bounds it is the caller's own budget, not a provisioning step.
+Every machine description is generated from the same registry as this page, so a manifest cannot disagree with the reference. Read the one your client speaks:
 
-See https://mdapi.io/about for the full scenario walkthrough.
+| Manifest                          | Read by                                  |
+| --------------------------------- | ---------------------------------------- |
+| `/.well-known/ai-discovery.json`  | Any agent, as the first document to read |
+| `/.well-known/agent.json`         | General agent frameworks                 |
+| `/.well-known/agent-card.json`    | A2A-compatible agents                    |
+| `/.well-known/acp.json`           | IDE agents that speak ACP                |
+| `/.well-known/x402.json`          | Autonomous payment clients               |
+| `/.well-known/openapi.json`       | SDK generators and programmatic clients  |
+| `/.well-known/ard.json`           | ARD-aware crawlers                       |
+| `/.well-known/skill.md`           | Skill loaders                            |
+| `/.well-known/mapi.md`            | Protocol implementers                    |
+| `/.well-known/plugin/plugin.json` | Agent Plugins hosts                      |
 
 ## Links
 
@@ -1049,6 +1049,7 @@ See https://mdapi.io/about for the full scenario walkthrough.
 ## External Links
 
 - **github.com** https://github.com/mdapiio/mdapi.io
+- **mcp.so** https://mcp.so/servers/mdapi-io
 - **skills.sh** https://www.skills.sh/mdapiio/mdapi.io
 - **skillsmp.com** https://skillsmp.com/creators/mdapiio/mdapi.io
 - **clawhub.ai** https://clawhub.ai/mdapiio
