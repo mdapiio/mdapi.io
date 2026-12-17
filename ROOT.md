@@ -531,7 +531,7 @@ The full guide: https://mdapi.io/docs/openai-endpoints
 
 ## MCP Configuration
 
-Connect mdapi.io to your MCP-compatible client (spec 2026-07-28, stateless).
+Connect mdapi.io to your MCP-compatible client (spec 2026-07-28, stateless - the primary version; classic clients that negotiate one of 2025-11-25, 2025-06-18, 2025-03-26 through `initialize` are also served).
 
 > **Single source via `input`:** the `convert` tool accepts a unified `input` parameter - the same source as every other protocol. Auto-detected: starts with "http(s)://" → URL mode (fetched), starts with "data:" → file mode (data URI decoded), starts with "mdapi:" → resource mode (the address of a document an earlier answer returned, for the lifetime of its cache entry), otherwise → text mode (processed as-is).
 > See [Source Parameters (all protocols)](#source-parameters-all-protocols).
@@ -539,9 +539,11 @@ Connect mdapi.io to your MCP-compatible client (spec 2026-07-28, stateless).
 ### Protocol Requirements
 
 - **Transport:** Streamable HTTP (POST-only for JSON-RPC, GET for manifest)
-- **Required headers:** `MCP-Protocol-Version: 2026-07-28` and `Mcp-Method` on every request; `Mcp-Name` additionally on `tools/call` and `resources/read`
+- **Versions:** 2026-07-28 (stateless, primary) and the classic `initialize` line (2025-11-25, 2025-06-18, 2025-03-26). 2026-07-28 has no `initialize`; `initialize` negotiates classic versions only.
+- **2026-07-28 headers:** `MCP-Protocol-Version: 2026-07-28` and `Mcp-Method` on every request; `Mcp-Name` additionally on `tools/call` and `resources/read`. The request body carries `_meta["io.modelcontextprotocol/protocolVersion"]: "2026-07-28"` (matching the header) and `_meta["io.modelcontextprotocol/clientCapabilities"]`; a missing required `_meta` field answers `-32602`, a mismatch answers `-32020` (HTTP 400).
+- **Classic headers:** negotiate the version with `initialize` `params.protocolVersion`, then send `MCP-Protocol-Version: <negotiated version>` on requests; `Mcp-Method` and `Mcp-Name` are not required
 - **Stateless:** No sessions - every request is independent
-- **Discovery:** Use `server/discover` to query server capabilities and supported versions
+- **Discovery:** `server/discover` on 2026-07-28 lists the supported versions; `initialize` on the classic line. An unsupported version answers `-32022` with `data.supported` and `data.requested`.
 
 ### Basic Configuration
 
@@ -598,6 +600,10 @@ MCP does not use HTTP-level Authorization headers. The token is always passed in
     "arguments": {
       "input": "https://example.com",
       "token": "YOUR_TOKEN"
+    },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {}
     }
   }
 }
@@ -646,6 +652,8 @@ All examples, language and protocol, in one place: https://mdapi.io/docs/example
 ## A2A Configuration
 
 Connect mdapi.io to your A2A-compatible agent (Claude Code, Codex, OpenClaw, Hermes, etc.).
+
+**Protocol version:** A2A spec v1.0.0; the wire protocol is Major.Minor `1.0` (the Agent Card's `protocolVersion`). Send `A2A-Version: 1.0` on requests (a patch suffix such as `1.0.0` is tolerated; an absent header is treated as `1.0`). Responses carry `A2A-Version: 1.0`; an unsupported version answers `-32009` VersionNotSupported (HTTP 400) with `supportedVersions: ["1.0"]`.
 
 ### Basic Configuration
 
@@ -776,16 +784,17 @@ interface Task {
 
 A2A uses JSON-RPC 2.0 error format with A2A-specific error codes:
 
-| Code     | Error                             | HTTP | Description                                                |
-| -------- | --------------------------------- | ---- | ---------------------------------------------------------- |
-| `-32700` | Parse error                       | 400  | Invalid JSON payload                                       |
-| `-32600` | Invalid Request                   | 400  | Missing required fields (message.parts, message.messageId) |
-| `-32601` | Method not found                  | 400  | Unknown A2A method                                         |
-| `-32602` | Invalid params                    | 400  | A parameter is out of range or not accepted                |
-| `-32603` | Internal error                    | 500  | The request could not be completed                         |
-| `-32001` | Task not found                    | 404  | Task ID does not exist                                     |
-| `-32002` | Task is not in a cancelable state | 400  | CancelTask on a task that already finished                 |
-| `-32004` | UnsupportedOperationError         | 400  | SubscribeToTask on a task that already finished            |
+| Code     | Error                             | HTTP | Description                                                                          |
+| -------- | --------------------------------- | ---- | ------------------------------------------------------------------------------------ |
+| `-32700` | Parse error                       | 400  | Invalid JSON payload                                                                 |
+| `-32600` | Invalid Request                   | 400  | Missing required fields (message.parts, message.messageId)                           |
+| `-32601` | Method not found                  | 400  | Unknown A2A method                                                                   |
+| `-32602` | Invalid params                    | 400  | A parameter is out of range or not accepted                                          |
+| `-32603` | Internal error                    | 500  | The request could not be completed                                                   |
+| `-32001` | Task not found                    | 404  | Task ID does not exist                                                               |
+| `-32002` | Task is not in a cancelable state | 400  | CancelTask on a task that already finished                                           |
+| `-32004` | UnsupportedOperationError         | 400  | SubscribeToTask on a task that already finished                                      |
+| `-32009` | VersionNotSupported               | 400  | The A2A-Version header names a version this server does not support (supported: 1.0) |
 
 Unsupported media type is returned as HTTP **415** (not a JSON-RPC error code).
 
@@ -896,7 +905,7 @@ Response:
 
 ## ACP Configuration
 
-Connect mdapi.io to your IDE or coding agent (JetBrains, Cursor, VS Code, etc.) via the Agent Client Protocol v1.0.0. ACP is a JSON-RPC 2.0 endpoint at `POST /acp`. Its native surface is **session/turn**: create an ephemeral session, then send a prompt - the converted content streams back as `session/update` notifications.
+Connect mdapi.io to your IDE or coding agent (JetBrains, Cursor, VS Code, etc.) via the Agent Client Protocol v1 (stable; spec 1.0.0). ACP is a JSON-RPC 2.0 endpoint at `POST /acp`. Its native surface is **session/turn**: create an ephemeral session, then send a prompt - the converted content streams back as `session/update` notifications. `initialize` carries `protocolVersion` as the integer `1`, echoes the client's `1` when requested, and otherwise answers the latest supported version `1`; the v2 preview is not served.
 
 > **Single source via `input`:** each `session/prompt` carries a unified `input` - the same source as every other protocol. The core auto-detects whether the value is a URL, data URI, or text.
 > See [Source Parameters (all protocols)](#source-parameters-all-protocols).
