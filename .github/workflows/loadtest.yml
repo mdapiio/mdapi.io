@@ -1,0 +1,140 @@
+name: loadtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_live:
+        description: "Run against the live https://mdapi.io service"
+        required: true
+        type: boolean
+        default: false
+      generators:
+        description: "JSON list of generator ids, e.g. [1,2,3,4,5]"
+        required: true
+        type: string
+        default: "[1,2,3,4,5]"
+      rps_per_generator:
+        description: "Target requests per second per generator"
+        required: true
+        type: string
+        default: "200"
+      seconds:
+        description: "Run duration in seconds"
+        required: true
+        type: string
+        default: "60"
+      concurrency:
+        description: "Max in-flight requests per generator"
+        required: true
+        type: string
+        default: "64"
+      get_share:
+        description: "Share of GET requests (rest POST)"
+        required: true
+        type: string
+        default: "0.7"
+      requests_per_generator:
+        description: "Optional per-generator request cap (0 = rate x seconds)"
+        required: true
+        type: string
+        default: "0"
+      start_epoch:
+        description: "Optional shared start time (Unix seconds, 0 = start now)"
+        required: true
+        type: string
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  load:
+    if: ${{ inputs.confirm_live == true }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        generator: ${{ fromJson(inputs.generators) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Wait for the shared start time
+        if: ${{ fromJSON(inputs.start_epoch) > 0 }}
+        run: |
+          target=${{ inputs.start_epoch }}
+          while [ "$(date +%s)" -lt "$target" ]; do sleep 1; done
+      - name: Run loadtest
+        env:
+          MDAPI_LOADTEST_TOKEN: ${{ secrets.MDAPI_LOADTEST_TOKEN }}
+        run: |
+          args=(--url https://mdapi.io/ --rps "${{ inputs.rps_per_generator }}" --seconds "${{ inputs.seconds }}" --concurrency "${{ inputs.concurrency }}" --get-share "${{ inputs.get_share }}" --paid-share 1 --confirm-live --json --samples-out "samples-${{ matrix.generator }}.txt")
+          if [ "${{ inputs.requests_per_generator }}" != "0" ]; then
+            args+=(--requests "${{ inputs.requests_per_generator }}")
+          fi
+          set +e
+          node scripts/loadtest.mjs "${args[@]}" > "report-${{ matrix.generator }}.json"
+          code=$?
+          set -e
+          echo "$code" > "exit-${{ matrix.generator }}.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: load-${{ matrix.generator }}
+          path: |
+            report-${{ matrix.generator }}.json
+            samples-${{ matrix.generator }}.txt
+            exit-${{ matrix.generator }}.txt
+          if-no-files-found: warn
+
+  merge:
+    needs: load
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: all
+          pattern: load-*
+          merge-multiple: true
+      - name: Merge generator reports
+        run: |
+          node - <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const dir = 'all';
+          const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
+          const reports = files.filter((f) => /^report-.*\.json$/.test(f)).sort();
+          if (!reports.length) { console.log('no generator reports found'); process.exit(1); }
+          const merged = { generators: reports.length, requests: {}, status: {}, errors: {}, durations: [], exits: {} };
+          const lat = [];
+          for (const f of reports) {
+            let data;
+            try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch (e) { console.log('bad report', f, e.message); continue; }
+            for (const [k, v] of Object.entries(data.requests || {})) merged.requests[k] = (merged.requests[k] || 0) + (Number(v) || 0);
+            for (const [k, v] of Object.entries(data.status || {})) merged.status[k] = (merged.status[k] || 0) + (Number(v) || 0);
+            for (const [k, v] of Object.entries(data.errors || {})) merged.errors[k] = (merged.errors[k] || 0) + (Number(v) || 0);
+            merged.durations.push(Number(data.durationSec) || 0);
+            const id = f.replace(/^report-/, '').replace(/\.json$/, '');
+            const exitFile = path.join(dir, 'exit-' + id + '.txt');
+            if (fs.existsSync(exitFile)) merged.exits[id] = fs.readFileSync(exitFile, 'utf8').trim();
+            const samplesFile = path.join(dir, 'samples-' + id + '.txt');
+            if (fs.existsSync(samplesFile)) for (const line of fs.readFileSync(samplesFile, 'utf8').split(/\s+/)) if (line) lat.push(Number(line));
+          }
+          lat.sort((a, b) => a - b);
+          const pct = (q) => lat.length ? lat[Math.min(lat.length - 1, Math.ceil(q * lat.length) - 1)] : null;
+          merged.maxDurationSec = merged.durations.length ? Math.max(...merged.durations) : 0;
+          merged.aggregateAchievedRps = merged.maxDurationSec ? Math.round((merged.requests.attempted || 0) / merged.maxDurationSec * 100) / 100 : null;
+          merged.latencyMergedMs = { count: lat.length, p50: pct(0.5), p95: pct(0.95), p99: pct(0.99), min: lat[0] ?? null, max: lat[lat.length - 1] ?? null };
+          fs.writeFileSync('merged-report.json', JSON.stringify(merged, null, 2) + '\n');
+          console.log(JSON.stringify(merged, null, 2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: loadtest-merged
+          path: merged-report.json
+          if-no-files-found: warn
