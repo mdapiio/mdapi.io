@@ -167,7 +167,7 @@ mdapi.io turns complex input into compact, AI-ready output so humans and autonom
 - **github.com** https://github.com/mdapiio/mdapi.io
 - **mcp.so** https://mcp.so/servers/mdapi-io
 - **skills.sh** https://www.skills.sh/mdapiio/mdapi.io
-- **skillsmp.com** https://skillsmp.com/creators/mdapiio/mdapi.io
+- **glama.ai** https://glama.ai/mcp/connectors/io.github.mdapiio/mdapi
 - **clawhub.ai** https://clawhub.ai/mdapiio
 - **x.com** https://x.com/mdapiio
 
